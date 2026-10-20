@@ -572,6 +572,8 @@ static size_t process(cgltf_data* data, const char* input_path, const char* outp
 		comma(json_textures);
 		append(json_textures, "{");
 		writeTexture(json_textures, texture, texture.image ? &images[texture.image - data->images] : NULL, data, settings);
+		if (settings.keep_extras)
+			writeExtras(json_textures, texture.extras); // Synode
 		append(json_textures, "}");
 
 		assert(textures[i].remap == int(texture_offset));
